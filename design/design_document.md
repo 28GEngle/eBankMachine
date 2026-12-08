@@ -20,7 +20,7 @@ end
 
 subgraph PI[RASPBERRY PI]
     KEY & QR & NFC --> USB
-    HDMI & PRINTER
+    PRINTER
     SITE --> HDMI
 end
 
@@ -123,16 +123,16 @@ The user will be able to directly transfer digipogs to another recipient, withdr
 The user will be able to print checks, directed towards a specific user or first-come-first-serve if noone is provided. They will be able to specify the:
 - Digipogs to transfer before tax
 - Recipient ID (optional)
-They will then be able to select a Create Check button which will print the check.
+They will then be able to select a Create Check button which will print the check
 
 **Debug Page**
 Only accessable to Logged in users marked with a debug access indicator, allowing the user to:
 - Print X pogs
 - Get pog inventory; High, med, low, empty
 - Direct motor control; hold button to spin
-- Test print a check with randomized values.
-- Ability to cancel any check with either a full or no refund.
-- Various statistics including the IP address of the Raspberry Pi.
+- Test print a check with randomized values
+- Ability to cancel any check with either a full or no refund
+- Various statistics including the IP address of the Raspberry Pi
 
 ---
 ## Backend Pseudo Code
@@ -150,5 +150,13 @@ The sender inputs the digipogs to send and an optional recipient, and presses th
 - Date created
 - FormBank Logo (to be created)
 
+**Deposits**
+On the transactions page, a user can begin to insert pogs to convert them to digipogs after confirming the number of pogs they want to convert. A pog counter will be displayed, showing how many pogs have been inserted. Once the total has been reached and each pog confirmed as legitimate, the digipogs will be transferred to the users account.
+
+If the user is logged in and **not** on the transactions page, when a pog is inserted into the slot they will be automatically redirected to the transactions page. They will be prompted for the number of pogs they want to convert, and starts the pog counter with one pog instead of zero.
+
+**Withdraws**
+On the transactions page, a user can request pogs in exchange for digipogs. The user will be prompted for their pin and the amount of pogs they want to exchange digipogs for. If the amount of pogs inside the ATM is lower than what they want to withdraw, the request is denied.
+
 **Transfers**
-The sender initiates a direct transfer to a recipient ID. The sender sends the original amount plus a flat fee of 25 digipogs for the service fee. The digipogs go through FormBank as the middleman to transfer after fees.
+On the transactions page, the sender initiates a direct transfer to a recipient ID. The sender sends the original amount plus a flat fee of 25 digipogs for the service fee. The digipogs go through FormBank as the middleman to transfer after fees have been accounted for.
