@@ -1,0 +1,13 @@
+<%- include("components/boilerplate.ejs", {title: "Home"}) %>
+
+
+<body>
+    <div id="navigation">
+        <% buttons.forEach(content => {%>
+            <%- include("./components/button", {text: content[0], link: content[1], type: "submit"}) %>
+        <% }) %>
+        <% if (debugAccess) { %> 
+            <%- include("./components/button", {text: "Debug", link: "/debug", type: "submit"}) %>
+        <% } %>
+    </div>
+</body>
