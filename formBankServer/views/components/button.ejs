@@ -1,10 +1,10 @@
-<%# 
-PARAMETERS:
-
-text
-type
+<%
+    type = typeof type !== 'undefined' ? type : '';
+    link = typeof link !== 'undefined' ? link : 'google.com';
+    text = typeof text !== 'undefined' ? text : 'Undeclared Text';
 %>
-<button type="<%= type %>">
-    <a href="<%= link %>"></a>
-    <%= text %>
-</button>
+<a href="<%= link %>">
+    <button type="<%= type %>">
+        <%= text %>
+    </button>
+</a>
