@@ -5,6 +5,7 @@ const main = require("./routes/main.js")
 const debug = require("./routes/debug.js")
 const transactions = require("./routes/transactions.js")
 const checks = require("./routes/checks.js")
+const manage = require("./routes/manage.js")
 
 const path = require('path')
 
@@ -30,6 +31,7 @@ app.use(main);
 app.use(transactions);
 app.use(checks);
 app.use(debug);
+app.use(manage);
 
 app.get("/", (req, res) => {
     res.redirect("/login")

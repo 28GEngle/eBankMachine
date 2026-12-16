@@ -1,12 +1,11 @@
 <%- include("components/header.ejs", {title: "Home"}) %>
 
 <body>
-    <div id="navigation">
-        <% buttons.forEach(content => {%>
-            <%- include("./components/button", {text: content[0], link: content[1]}) %>
-        <% }) %>
-        <% if (debugAccess) { %> 
-            <%- include("./components/button", {text: "Debug", link: "/debug", type: "submit"}) %>
-        <% } %>
+    <div style="display: flex; justify-content: space-evenly;">
+        <%- include("components/userdata_column", data.username) %>
+        <div id="pagecontent">
+            Page Content
+        </div>
+        <%- include("components/navigation_column", data.buttons) %>
     </div>
 </body>
