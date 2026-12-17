@@ -1,11 +1,7 @@
+<% count = 0 %>
+
 <div id="navigation">
     <% buttons.forEach(content => {%>
-        <%- include("./pieces/button", {text: content[0], link: content[1]}) %>
+        <%- include("./pieces/button", {text: content[0], link: content[1], id: content[2]}) %>
     <% }) %>
-    <% if (debugAccess) { %> 
-        <%- include("./pieces/button", {text: "Debug", link: "/debug"}) %>
-    <% } %>
-    <% if (managementAccess) { %> 
-        <%- include("./pieces/button", {text: "Management", link: "/manage"}) %>
-    <% } %>
 </div>

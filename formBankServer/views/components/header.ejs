@@ -1,5 +1,6 @@
 <%
-    link = typeof title !== 'undefined' ? title : 'UNSPECIFIED';
+    title = typeof title !== 'undefined' ? title : 'UNSPECIFIED';
+    script = typeof script !== 'undefined' ? script : 'js/navigator.js';
 %>
 
 <!DOCTYPE html>
@@ -8,5 +9,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="css/style.css">
+    <script src="<%= script %>" defer></script>
     <title><%= title %></title>
 </head>

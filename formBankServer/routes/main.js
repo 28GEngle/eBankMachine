@@ -1,23 +1,28 @@
 const express = require("express");
 const router = express.Router()
 
-data = {
-    debugAccess: true,
-    managementAccess: true,
+debugAccess = true;
+managementAccess = true;
 
+buttons = [
+        [ "Transactions", "/transactions", "buttonA" ],
+        [ "Checks", "/checks", "buttonB" ]
+]
+if (debugAccess) buttons.push([ "Debug", "/debug", "buttonC" ]);
+if (managementAccess) buttons.push([ "Management", "/manage", "buttonD" ]);
+
+data = {
     username: "USER",
     userdata: {
-        digipogs: 0,
-        debt: 474
+        digipogs: 9999999,
+        debt: 999999999
     },
 
-    buttons: [
-        ["Transactions","/transactions"],["Checks","/checks"]
-    ]
+    buttons
 }
 
 router.get("/home", (req, res) => {
-    res.render("home.ejs", data)
+    res.render("main.ejs", data)
 })
 
 router.get("/login", (req, res) => {

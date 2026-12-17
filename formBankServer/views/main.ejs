@@ -3,8 +3,8 @@
 <body>
     <div style="display: flex; justify-content: space-evenly;">
         <%- include("components/userdata_column", data.username) %>
-        <div id="pagecontent">
-            Page Content
+        <div id="content">
+            <%- include("transactions") %>
         </div>
         <%- include("components/navigation_column", data.buttons) %>
     </div>
